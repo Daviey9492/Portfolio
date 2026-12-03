@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>David Ochieng | Portfolio</title>
+  <title>David Ochieng | Full-Stack Web Developer</title>
   <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
     }
     body {
       font-family: 'Poppins', sans-serif;
@@ -23,10 +26,11 @@
       width: 100%;
       background: #111;
       color: #fff;
-      padding: 20px 0;
+      padding: 18px 0;
       top: 0;
       left: 0;
       z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
     }
     nav {
       display: flex;
@@ -39,94 +43,254 @@
     nav h1 {
       font-weight: 600;
       font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+    nav h1 span {
+      color: #00adb5;
     }
     nav ul {
       list-style: none;
       display: flex;
     }
     nav ul li {
-      margin-left: 20px;
+      margin-left: 22px;
     }
     nav ul li a {
       text-decoration: none;
       color: #fff;
       font-weight: 300;
+      font-size: 15px;
       transition: color 0.3s;
     }
     nav ul li a:hover {
       color: #00adb5;
     }
     section {
-      padding: 100px 20px;
+      padding: 90px 20px;
       max-width: 1100px;
       margin: auto;
     }
     #home {
+      padding-top: 140px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
+      gap: 30px;
     }
     #home .intro {
       flex: 1;
+      min-width: 280px;
+    }
+    #home .role-tag {
+      display: inline-block;
+      background: rgba(0, 173, 181, 0.12);
+      color: #007580;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
     #home h2 {
-      font-size: 40px;
-      margin-bottom: 20px;
+      font-size: 42px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: #111;
     }
     #home p {
-      font-size: 18px;
+      font-size: 17px;
+      color: #555;
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+    .cta-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-outline {
+      padding: 11px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: #00adb5;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #007580;
+    }
+    .btn-outline {
+      border: 2px solid #111;
+      color: #111;
+    }
+    .btn-outline:hover {
+      background: #111;
+      color: #fff;
     }
     #home img {
       width: 250px;
+      height: 250px;
+      object-fit: cover;
       border-radius: 50%;
-      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+      border: 4px solid #fff;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.18);
       animation: float 3s ease-in-out infinite;
     }
     @keyframes float {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
     }
-    #about, #projects, #contact {
+    #about, #skills, #projects, #contact {
       background: #fff;
-      margin-top: 40px;
-      border-radius: 10px;
+      margin-top: 35px;
+      border-radius: 12px;
       padding: 40px;
-      box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.07);
     }
+    h2.section-title {
+      font-size: 28px;
+      color: #111;
+      margin-bottom: 18px;
+      position: relative;
+      display: inline-block;
+    }
+    h2.section-title::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: #00adb5;
+      margin-top: 6px;
+      border-radius: 2px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      margin-top: 15px;
+    }
+    .about-highlights {
+      background: #f4f7f8;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #00adb5;
+    }
+    .about-highlights p {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    /* Pictorial Badges Section */
+    .badge-category {
+      margin-top: 20px;
+    }
+    .badge-category h3 {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .badges-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badges-container img {
+      height: 28px;
+      border-radius: 4px;
+      transition: transform 0.2s;
+    }
+    .badges-container img:hover {
+      transform: translateY(-2px);
+    }
+    /* Projects Grid */
     #projects .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      margin-top: 15px;
     }
     .project-card {
-      background: #f4f4f4;
+      background: #f8f9fa;
+      border: 1px solid #eaeaea;
       border-radius: 10px;
-      padding: 20px;
-      transition: transform 0.3s;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s, box-shadow 0.3s;
     }
     .project-card:hover {
       transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
     }
+    .project-card h3 {
+      font-size: 19px;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .project-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tech-tags span {
+      background: #e3f2f3;
+      color: #00666c;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+    .project-link {
+      display: inline-block;
+      color: #00adb5;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .project-link:hover {
+      text-decoration: underline;
+      color: #007580;
+    }
+    /* Contact */
     #contact form {
       display: flex;
       flex-direction: column;
+      margin-top: 10px;
     }
     #contact input, #contact textarea {
-      margin: 10px 0;
-      padding: 12px;
+      margin: 8px 0;
+      padding: 13px;
       border: 1px solid #ccc;
       border-radius: 8px;
-      font-size: 16px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    #contact input:focus, #contact textarea:focus {
+      outline: none;
+      border-color: #00adb5;
     }
     #contact button {
       background: #00adb5;
       border: none;
       color: white;
-      padding: 12px;
+      padding: 13px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 16px;
+      font-weight: 600;
+      margin-top: 8px;
       transition: background 0.3s;
     }
     #contact button:hover {
@@ -134,18 +298,30 @@
     }
     footer {
       text-align: center;
-      padding: 20px;
+      padding: 25px 20px;
       background: #111;
       color: #fff;
-      margin-top: 40px;
+      margin-top: 50px;
+      font-size: 14px;
+    }
+    footer a {
+      color: #00adb5;
+      text-decoration: none;
     }
     @media (max-width: 768px) {
       #home {
-        flex-direction: column;
+        flex-direction: column-reverse;
         text-align: center;
+        padding-top: 120px;
       }
-      #home img {
-        margin-top: 20px;
+      .cta-group {
+        justify-content: center;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      nav ul li {
+        margin-left: 14px;
       }
     }
   </style>
@@ -155,10 +331,11 @@
   <!-- Navigation -->
   <header>
     <nav>
-      <h1>David Ochieng</h1>
+      <h1>David<span>.</span>Ochieng</h1>
       <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#skills">Badges</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -168,57 +345,165 @@
   <!-- Home -->
   <section id="home">
     <div class="intro">
-      <h2>Hello, I’m David 👋</h2>
-      <p>A passionate IT student & aspiring web developer from Maseno University.  
-         I design and build beautiful, responsive websites.</p>
+      <span class="role-tag">Full-Stack Web Developer & BSc IT (Year 3)</span>
+      <h2>Hello, I’m David Ochieng 👋</h2>
+      <p>
+        Third-year Bachelor of Science in Information Technology student at Maseno University and Full-Stack Web Developer. 
+        I architect clean, scalable, and high-performance web applications that solve real-world institutional and business challenges.
+      </p>
+      <div class="cta-group">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="https://github.com/Daviey9492" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub Profile</a>
+      </div>
     </div>
-    <img src="image.png" alt="Profile Picture">
+    <img src="image.png" alt="David Ochieng Profile Picture">
   </section>
 
   <!-- About -->
   <section id="about">
-    <h2>About Me</h2>
-    <p>
-      I am an enthusiastic learner who loves technology, coding, and design. 
-      My goal is to become a professional full-stack developer and create 
-      projects that solve real-world problems.
-    </p>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div>
+        <p style="margin-bottom: 14px;">
+          I am a dedicated Third-Year BSc IT student at <strong>Maseno University</strong> with strong hands-on experience in full-stack software engineering, relational database design, and enterprise networking.
+        </p>
+        <p>
+          From building offline-capable Progressive Web Apps for Kenyan secondary schools to designing automated database management systems, I focus on writing clean, maintainable code (TypeScript, Python, PHP, SQL) paired with intuitive user interfaces.
+        </p>
+      </div>
+      <div class="about-highlights">
+        <p><strong>🎓 Education:</strong> BSc. Information Technology (Year 3), Maseno University</p>
+        <p><strong>💻 Focus:</strong> Full-Stack Web & Database Engineering</p>
+        <p><strong>📍 Location:</strong> Kenya</p>
+        <p style="margin-bottom:0;"><strong>🔗 GitHub:</strong> <a href="https://github.com/Daviey9492" target="_blank" style="color:#007580; text-decoration:none;">@Daviey9492</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Stack & Pictorial Badges -->
+  <section id="skills">
+    <h2 class="section-title">Tech Stack & Credentials</h2>
+    
+    <div class="badge-category">
+      <h3>Languages & Frameworks</h3>
+      <div class="badges-container">
+        <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+        <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+        <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
+        <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React">
+        <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
+        <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+        <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django">
+        <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
+        <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+        <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+        <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+      </div>
+    </div>
+
+    <div class="badge-category">
+      <h3>Databases, Cloud & Tools</h3>
+      <div class="badges-container">
+        <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
+        <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+        <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+        <img src="https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB">
+        <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel">
+        <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
+        <img src="https://img.shields.io/badge/Cisco_Networking-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white" alt="Cisco Networking">
+        <img src="https://img.shields.io/badge/Linux_Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu Linux">
+      </div>
+    </div>
+
+    <div class="badge-category">
+      <h3>Certifications & Training</h3>
+      <div class="badges-container">
+        <img src="https://img.shields.io/badge/ICT_Authority-AI_National_Skilling_2026-007580?style=for-the-badge" alt="ICT Authority AI Skilling">
+        <img src="https://img.shields.io/badge/Wavumbuzi_Kenya-Entrepreneurship_2026-2E7D32?style=for-the-badge" alt="Wavumbuzi Entrepreneurship Challenge">
+        <img src="https://img.shields.io/badge/Cisco_NetAcad-CCNA_Intro_to_Networks-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white" alt="Cisco CCNA">
+      </div>
+    </div>
   </section>
 
   <!-- Projects -->
   <section id="projects">
-    <h2>My Projects</h2>
+    <h2 class="section-title">Featured Projects</h2>
     <div class="grid">
+      
+      <!-- Featured Live Project -->
       <div class="project-card">
-        <h3>Portfolio Website</h3>
-        <p>A responsive personal website built with HTML, CSS, and JS.</p>
+        <div>
+          <h3>CBC Hub (KNEC Project Management System)</h3>
+          <p>
+            A full-stack Progressive Web App built for Kenyan secondary schools to manage Competency-Based Curriculum (CBC) projects, assessment rubrics, learner portfolios, role-based approvals, and offline data sync.
+          </p>
+          <div class="tech-tags">
+            <span>Next.js</span>
+            <span>TypeScript</span>
+            <span>Tailwind CSS</span>
+            <span>Supabase</span>
+          </div>
+        </div>
+        <a href="https://cbe-knec-project-management-system.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+          Live Demo &rarr;
+        </a>
       </div>
+
       <div class="project-card">
-        <h3>Food Ordering App (UI)</h3>
-        <p>A front-end design for ordering food online.</p>
+        <div>
+          <h3>School Management & Attendance System</h3>
+          <p>
+            A comprehensive web portal designed to streamline student records, class attendance tracking, and administrative reporting with role-based access control.
+          </p>
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>Django</span>
+            <span>PostgreSQL</span>
+            <span>Bootstrap</span>
+          </div>
+        </div>
+        <a href="https://github.com/Daviey9492" target="_blank" rel="noopener noreferrer" class="project-link">
+          View on GitHub &rarr;
+        </a>
       </div>
+
       <div class="project-card">
-        <h3>Investment Platform</h3>
-        <p>A project to practice user login and transactions.</p>
+        <div>
+          <h3>Trendy Fashion Hub (E-Commerce)</h3>
+          <p>
+            Full-stack online retail platform featuring real-time inventory management, dynamic shopping cart tracking, product filtering, and relational database persistence.
+          </p>
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>SQLite</span>
+            <span>JavaScript</span>
+          </div>
+        </div>
+        <a href="https://github.com/Daviey9492" target="_blank" rel="noopener noreferrer" class="project-link">
+          View on GitHub &rarr;
+        </a>
       </div>
+
     </div>
   </section>
 
   <!-- Contact -->
   <section id="contact">
-    <h2>Contact Me</h2>
+    <h2 class="section-title">Contact Me</h2>
+    <p style="color: #555; margin-bottom: 10px;">Interested in collaborating on a project or hiring for a web development role? Send a message below.</p>
     <form onsubmit="sendMessage(event)">
       <input type="text" placeholder="Your Name" required>
       <input type="email" placeholder="Your Email" required>
       <textarea rows="5" placeholder="Your Message" required></textarea>
       <button type="submit">Send Message</button>
     </form>
-    <p id="msg"></p>
+    <p id="msg" style="margin-top: 12px; font-weight: 600; color: #007580;"></p>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2025 David Ochieng | Built with 💻 HTML, CSS & JS</p>
+    <p>&copy; 2026 David Ochieng | Full-Stack Web Developer &bull; <a href="https://github.com/Daviey9492" target="_blank">GitHub</a></p>
   </footer>
 
   <!-- JavaScript -->
@@ -226,6 +511,7 @@
     function sendMessage(e) {
       e.preventDefault();
       document.getElementById("msg").innerText = "✅ Thank you! Your message has been sent.";
+      e.target.reset();
     }
   </script>
 
